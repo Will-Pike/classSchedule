@@ -15,7 +15,9 @@ def create_pool() -> ConnectionPool:
         conninfo=database_url(),
         min_size=1,
         max_size=10,
-        kwargs={"row_factory": dict_row},
+        # autocommit: plain reads don't leave a transaction open, and every
+        # `with conn.transaction():` in the services is a real BEGIN/COMMIT.
+        kwargs={"row_factory": dict_row, "autocommit": True},
         open=True,
     )
 

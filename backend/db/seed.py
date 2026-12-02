@@ -103,7 +103,8 @@ def seed(conn: psycopg.Connection, today: date | None = None) -> None:
 
         for course, chapter, day, start, end, room, instructor, students in rows:
             class_id = _first(conn.execute(
-                """INSERT INTO classes (course_name, chapter, room_id, instructor_id, start_at, end_at)
+                """INSERT INTO classes
+                     (course_name, chapter, room_id, instructor_id, start_at, end_at)
                    VALUES (%s, %s, %s, %s, %s, %s) RETURNING id""",
                 (course, chapter, room_ids[room], instructor_ids[instructor],
                  at(day, start), at(day, end)),
