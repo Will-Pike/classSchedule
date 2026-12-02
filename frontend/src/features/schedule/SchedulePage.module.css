@@ -1,0 +1,88 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: var(--width-content);
+  margin: 0 auto;
+  /* Bottom padding keeps the last card clear of the floating Add button. */
+  padding: var(--space-5) var(--space-4) calc(var(--size-fab) + var(--space-8));
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.title {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+.addDesktop {
+  display: none;
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.dayHeading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+}
+
+.count {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-muted);
+}
+
+/* Mobile: floating Add button. */
+.fab {
+  position: fixed;
+  right: var(--space-5);
+  bottom: var(--space-5);
+  z-index: var(--z-fab);
+  display: grid;
+  place-items: center;
+  width: var(--size-fab);
+  height: var(--size-fab);
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow: var(--shadow-lg);
+  cursor: pointer;
+}
+
+.fab:hover {
+  background: var(--color-primary-hover);
+}
+
+@media (min-width: 48rem) {
+  .page {
+    gap: var(--space-6);
+    padding: var(--space-8) var(--space-6) var(--space-12);
+  }
+
+  .title {
+    font-size: var(--font-size-2xl);
+  }
+
+  .addDesktop {
+    display: inline-flex;
+  }
+
+  .fab {
+    display: none;
+  }
+}
