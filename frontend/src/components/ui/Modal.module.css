@@ -21,7 +21,12 @@
   justify-content: space-between;
   gap: var(--space-4);
   padding: var(--space-4) var(--space-5);
-  border-bottom: var(--border-width) solid var(--color-border);
+  /* Follow the panel's rounded corners on desktop. */
+  border-radius: inherit;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  background: var(--gradient-indigo-diagonal);
+  color: var(--color-on-gradient);
 }
 
 .title {
@@ -37,11 +42,14 @@
   background: transparent;
   font-size: var(--font-size-xl);
   line-height: 1;
-  color: var(--color-text-muted);
+  color: var(--color-on-gradient);
   cursor: pointer;
 }
 .close:hover {
-  background: var(--color-surface-muted);
+  background: var(--color-chip-on-gradient-strong);
+}
+.close:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-on-gradient);
 }
 
 .body {

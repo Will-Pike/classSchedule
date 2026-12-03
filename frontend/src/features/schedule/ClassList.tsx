@@ -11,9 +11,9 @@ export function ClassList({
 }) {
   return (
     <ul className={styles.list}>
-      {classes.map((c) => (
+      {classes.map((c, i) => (
         <li key={c.id}>
-          <ClassCard cls={c} onOpen={() => onOpen(c.id)} />
+          <ClassCard cls={c} index={i} onOpen={() => onOpen(c.id)} />
         </li>
       ))}
     </ul>

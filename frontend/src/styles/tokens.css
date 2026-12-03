@@ -35,6 +35,18 @@
   --color-conflict-student: #c2410c;
   --color-conflict-capacity: #b8322e;
 
+  /* ---- Colour: accent gradients (top to bottom), white text on top ---- */
+  --gradient-indigo: linear-gradient(180deg, #3b6ef5 0%, #7c3aed 100%);
+  --gradient-indigo-diagonal: linear-gradient(135deg, #3b6ef5 0%, #7c3aed 100%);
+  /* Class cards: lighter tints of the same three hues. */
+  --gradient-card-indigo: linear-gradient(180deg, #6f93fa 0%, #a17cf6 100%);
+  --gradient-card-pink: linear-gradient(180deg, #f9a8d4 0%, #e0498a 100%);
+  --gradient-card-cyan: linear-gradient(180deg, #2aa6c2 0%, #7ee6f5 100%);
+  --color-on-gradient: #ffffff;
+  --color-on-gradient-muted: rgb(255 255 255 / 0.85);
+  --color-chip-on-gradient: rgb(255 255 255 / 0.1);
+  --color-chip-on-gradient-strong: rgb(255 255 255 / 0.25);
+
   /* ---- Spacing: 4px base ---- */
   --space-0-5: 2px;
   --space-1: 4px;
@@ -48,9 +60,9 @@
   --space-12: 48px;
 
   /* ---- Shape ---- */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
   --radius-pill: 999px;
   --border-width: 1px;
   --border-width-accent: 3px;
@@ -86,7 +98,7 @@
   --size-fab: 56px;
   --size-spinner: 16px;
   --size-spinner-lg: 28px;
-  --width-time-column: 8rem;
+  --width-time-column: 3.25rem;
   --width-content: 880px;
   --width-dialog: 640px;
   --height-student-list: 220px;

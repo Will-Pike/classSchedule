@@ -27,11 +27,12 @@
 }
 
 .primary {
-  background: var(--color-primary);
+  background: var(--gradient-indigo-diagonal);
   color: var(--color-on-primary);
+  transition: filter var(--duration-fast);
 }
 .primary:not(:disabled):hover {
-  background: var(--color-primary-hover);
+  filter: brightness(0.92);
 }
 
 .secondary {

@@ -82,8 +82,8 @@
 }
 
 .selected {
-  border-color: var(--color-primary);
-  background: var(--color-primary);
+  border-color: transparent;
+  background: var(--gradient-indigo);
   color: var(--color-on-primary);
 }
 

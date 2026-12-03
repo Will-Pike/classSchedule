@@ -5,7 +5,6 @@
   width: 100%;
   padding: var(--space-4);
   border: var(--border-width) solid var(--color-border);
-  border-left: var(--border-width-accent) solid var(--color-primary);
   border-radius: var(--radius-md);
   background: var(--color-surface);
   box-shadow: var(--shadow-sm);
@@ -13,23 +12,60 @@
   cursor: pointer;
   transition:
     box-shadow var(--duration-fast),
-    border-color var(--duration-fast);
+    filter var(--duration-fast);
 }
 
-.card:hover {
+/* Gradient cards: tone is set per card from its position in the list. */
+.card[data-tone] {
+  border-color: transparent;
+  color: var(--color-on-gradient);
+}
+.card[data-tone='indigo'] {
+  background: var(--gradient-card-indigo);
+}
+.card[data-tone='pink'] {
+  background: var(--gradient-card-pink);
+}
+.card[data-tone='cyan'] {
+  background: var(--gradient-card-cyan);
+}
+
+.card[data-tone]:hover {
   box-shadow: var(--shadow-md);
-  border-color: var(--color-border-strong);
-  border-left-color: var(--color-primary-hover);
+  filter: brightness(1.05);
 }
 
-.time {
+.card:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+/* Time column outside the card: start (bold, dark) over end (regular, grey). */
+.row {
+  display: grid;
+  grid-template-columns: var(--width-time-column) minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: start;
+}
+
+.times {
   display: flex;
-  align-items: center;
-  gap: var(--space-1);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-primary);
+  flex-direction: column;
+  gap: var(--space-0-5);
+  padding-top: var(--space-4);
   font-variant-numeric: tabular-nums;
+  line-height: var(--line-height-tight);
+}
+
+.start {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+}
+
+.end {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-muted);
 }
 
 .main {
@@ -44,17 +80,36 @@
 
 .chapter {
   margin-top: var(--space-0-5);
-  color: var(--color-text-muted);
+  color: var(--color-on-gradient-muted);
   font-size: var(--font-size-sm);
+}
+
+/* Room and instructor: stacked chips under the title. */
+.details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  margin: var(--space-3) 0 0;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-chip-on-gradient);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
 }
 
 .meta {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1) var(--space-4);
   margin: 0;
   font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
+  color: var(--color-on-gradient-muted);
 }
 
 .meta dd {
@@ -64,33 +119,31 @@
   margin: 0;
 }
 
+/* A full room keeps its signal on any gradient: a brighter pill. */
 .full {
-  color: var(--color-warning);
+  padding: var(--space-0-5) var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-chip-on-gradient-strong);
+  color: var(--color-on-gradient);
   font-weight: var(--font-weight-semibold);
 }
 
-/* Desktop: time in its own column on the left. */
+/* Desktop: enrolled count on the right of the card, roomier time column. */
 @media (min-width: 48rem) {
-  .card {
-    grid-template-columns: var(--width-time-column) 1fr auto;
-    align-items: center;
+  .row {
     gap: var(--space-4);
   }
 
-  .meta {
-    flex-direction: column;
-    align-items: flex-end;
+  .card {
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: var(--space-4);
   }
 }
 
 /* ---- Loading skeleton ---- */
 .skeleton {
   cursor: default;
-  border-left-color: var(--color-border);
-}
-.skeleton:hover {
-  box-shadow: var(--shadow-sm);
-  border-color: var(--color-border);
 }
 
 .bar {
@@ -99,6 +152,9 @@
   border-radius: var(--radius-sm);
   background: var(--color-surface-muted);
   animation: pulse 1.2s ease-in-out infinite;
+}
+.bar[data-w='time'] {
+  width: 100%;
 }
 .bar[data-w='sm'] {
   width: 30%;
